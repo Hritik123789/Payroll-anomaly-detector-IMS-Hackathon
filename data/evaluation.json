@@ -1,0 +1,183 @@
+{
+  "dataset": "300 fictional payroll records with separately recorded planted source rows and a prior-month reference.",
+  "total": 300,
+  "positive_records": 48,
+  "clean_control_flagged_records": 0,
+  "candidates": [
+    {
+      "mode": "Rules and validation",
+      "true_positives": 42,
+      "false_positives": 0,
+      "false_negatives": 6,
+      "true_negatives": 252,
+      "accuracy": 98.0,
+      "precision": 100.0,
+      "recall": 87.5,
+      "f1": 93.33,
+      "false_positive_rate": 0.0
+    },
+    {
+      "mode": "Statistical",
+      "true_positives": 10,
+      "false_positives": 0,
+      "false_negatives": 38,
+      "true_negatives": 252,
+      "accuracy": 87.33,
+      "precision": 100.0,
+      "recall": 20.83,
+      "f1": 34.48,
+      "false_positive_rate": 0.0
+    },
+    {
+      "mode": "Isolation Forest",
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 45,
+      "true_negatives": 252,
+      "accuracy": 85.0,
+      "precision": 100.0,
+      "recall": 6.25,
+      "f1": 11.76,
+      "false_positive_rate": 0.0
+    },
+    {
+      "mode": "Local Outlier Factor",
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 39,
+      "true_negatives": 252,
+      "accuracy": 87.0,
+      "precision": 100.0,
+      "recall": 18.75,
+      "f1": 31.58,
+      "false_positive_rate": 0.0
+    },
+    {
+      "mode": "ML consensus",
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 46,
+      "true_negatives": 252,
+      "accuracy": 84.67,
+      "precision": 100.0,
+      "recall": 4.17,
+      "f1": 8.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "mode": "Hybrid",
+      "true_positives": 48,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 252,
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "false_positive_rate": 0.0
+    }
+  ],
+  "missed_categories": [],
+  "by_category": [
+    {
+      "category": "bonus-peer",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "deduction-share",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "duplicate-employee",
+      "planted": 6,
+      "detected": 6
+    },
+    {
+      "category": "duplicate-payment",
+      "planted": 6,
+      "detected": 6
+    },
+    {
+      "category": "gross-reconcile",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "leave-floor",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "missing-basic",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "negative-net",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "net-reconcile",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "overtime-limit",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "overtime-peer",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "overtime-reconcile",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "pf-rate",
+      "planted": 3,
+      "detected": 3
+    },
+    {
+      "category": "salary-increase",
+      "planted": 3,
+      "detected": 3
+    }
+  ],
+  "performance": [
+    {
+      "records": 300,
+      "parse_and_normalize_ms": 36,
+      "inference_and_rules_ms": 137,
+      "findings": 73,
+      "planted_records": 48
+    },
+    {
+      "records": 1000,
+      "parse_and_normalize_ms": 116,
+      "inference_and_rules_ms": 159,
+      "findings": 232,
+      "planted_records": 160
+    },
+    {
+      "records": 5000,
+      "parse_and_normalize_ms": 639,
+      "inference_and_rules_ms": 592,
+      "findings": 1174,
+      "planted_records": 800
+    },
+    {
+      "records": 10000,
+      "parse_and_normalize_ms": 1261,
+      "inference_and_rules_ms": 1026,
+      "findings": 2346,
+      "planted_records": 1600
+    }
+  ]
+}

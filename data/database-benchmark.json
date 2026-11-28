@@ -1,0 +1,29 @@
+{
+  "database": "PostgreSQL 18",
+  "measurements": [
+    {
+      "rows": 300,
+      "ingest_and_snapshot_ms": 67,
+      "processing_and_database_write_ms": 208,
+      "finding_events": 73
+    },
+    {
+      "rows": 1000,
+      "ingest_and_snapshot_ms": 194,
+      "processing_and_database_write_ms": 429,
+      "finding_events": 232
+    },
+    {
+      "rows": 5000,
+      "ingest_and_snapshot_ms": 1021,
+      "processing_and_database_write_ms": 2036,
+      "finding_events": 1174
+    },
+    {
+      "rows": 10000,
+      "ingest_and_snapshot_ms": 2316,
+      "processing_and_database_write_ms": 4298,
+      "finding_events": 2346
+    }
+  ]
+}

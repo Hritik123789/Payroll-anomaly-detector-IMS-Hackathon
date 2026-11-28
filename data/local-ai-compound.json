@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5:0.5b",
+  "period": "2026-11",
+  "condition": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "args": [
+          {
+            "field": "overtime_hours"
+          },
+          {
+            "value": 60.0
+          }
+        ]
+      },
+      {
+        "op": "gt",
+        "args": [
+          {
+            "field": "overtime_amount"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "field": "basic_salary"
+              },
+              {
+                "value": 0.2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inactive": true,
+  "simulated_records_flagged": 3
+}

@@ -1,0 +1,31 @@
+{
+  "runtime": "Ollama",
+  "model": "qwen2.5:0.5b",
+  "database": "postgresql",
+  "period": "2026-11",
+  "chat": {
+    "mode": "local_model",
+    "tool": "summary",
+    "anomaly_events": 79,
+    "elapsed_ms": 873
+  },
+  "draft": {
+    "status": 200,
+    "elapsed_ms": 1254,
+    "condition": {
+      "op": "gt",
+      "args": [
+        {
+          "field": "overtime_hours"
+        },
+        {
+          "value": 60
+        }
+      ]
+    },
+    "matches_requested_condition": true,
+    "inactive": true,
+    "pre_simulation_publish_status": 409,
+    "simulated_records_flagged": 6
+  }
+}

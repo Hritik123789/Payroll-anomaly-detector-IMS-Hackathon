@@ -1,0 +1,16 @@
+# Known limitations
+
+- The official IMS workbook and two further starter rule definitions were unavailable. The two identified provisional rules are replaceable defaults. Demo rates and thresholds represent demonstration policy.
+- The reported ML results use a reproducible synthetic generator. They measure coverage on planted rows and a clean control. They do not establish accuracy on independently collected payroll. The application uses feature-deviation explanations and records its training mode. It does not calculate misconduct or fraud probabilities.
+- The model reference is a previous completed period with enough valid rows. It may still contain real anomalies. Employment exit dates can be mapped but the demo fixtures do not plant an exit-payment case.
+- Potential duplicate exposure estimates use the later valid positive-net row for a reused reference. Actual payment systems are outside the application. The financial aggregation uses one precedence policy and cannot prove savings.
+- A user belongs to one organization in this release. The workspace switcher displays the current organization. Multi-organization membership, centralized SSO and organization switching are future work.
+- The PostgreSQL schema uses typed JSON for flexible payroll records, evidence, run configuration and rule outcomes. Review history and security audit events are separate. Audit records are append-only through the application and a database administrator can change them.
+- Default local sessions run over loopback HTTP. A production deployment would require TLS, hardened cookie configuration, managed secrets and backups, an appropriate retention policy, and independent review. Application rate limits are per process. An administrator can remove unused uploads via the documented API; referenced runs are retained for audit.
+- The optional policy library uses local TF-IDF vector retrieval. Scanned PDFs without embedded text need preprocessing. Copilot can return cited excerpts. Dedicated embedding models and multi-step conversational reasoning are future work.
+- Copilot executes one scoped tool per answer. It persists conversations and keeps AI-assisted rules inactive until simulation and manual publication. Tool coverage is bounded to implemented answers, draft rules and policy retrieval. Broader agent tool chaining, correction drafting, stream delivery and custom report narratives remain future work.
+- The compact model can omit or misinterpret clauses in unfamiliar wording. The application preserves explicitly supported numbers and percentage comparisons, validates the resulting rule tree and requires human review.
+- Forecasts label short historical series as illustrative. Backtests compare transparent baselines and do not produce formal confidence intervals.
+- The application supports versioned corrections and review notes. Full enterprise approval chains and payroll-provider integrations are outside the demo.
+- Docker Compose files were checked structurally. Docker was unavailable on the verification host, so container startup and live Redis/Celery dispatch were not tested there. A local PostgreSQL process and the in-process job runner were used for the running demo.
+- The UI uses in-repository React components and Tailwind CSS. Some optional visualizations and third-party UI frameworks listed in the brief are not included.

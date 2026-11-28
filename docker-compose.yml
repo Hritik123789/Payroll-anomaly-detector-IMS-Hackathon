@@ -1,0 +1,90 @@
+name: payguard-ai
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    DATABASE_URL: postgresql+psycopg://payguard:${POSTGRES_PASSWORD:?Generate .env using a setup script}@db:5432/payguard
+    PAYGUARD_SECRET: ${PAYGUARD_SECRET:?Generate .env using a setup script}
+    PAYGUARD_DEMO: ${PAYGUARD_DEMO:-0}
+    PAYGUARD_BROKER: redis://redis:6379/0
+    PAYGUARD_SECURE_COOKIE: ${PAYGUARD_SECURE_COOKIE:-0}
+    PAYGUARD_MODEL_STORE: /app/storage/models
+    OLLAMA_URL: ${PAYGUARD_CONTAINER_OLLAMA_URL:-http://ollama:11434}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+  volumes:
+    - artifacts:/app/storage
+  extra_hosts:
+    - host.docker.internal:host-gateway
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: payguard
+      POSTGRES_DB: payguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env using a setup script}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payguard -d payguard"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  backend:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=2).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *backend
+    command: ["python", "-m", "celery", "-A", "app.worker.celery", "worker", "--loglevel=INFO", "--concurrency=2"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - 127.0.0.1:${PAYGUARD_WEB_PORT:-8080}:80
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 8s
+      timeout: 3s
+      retries: 10
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [local-ai]
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - models:/root/.ollama
+
+volumes:
+  database:
+  artifacts:
+  models:
